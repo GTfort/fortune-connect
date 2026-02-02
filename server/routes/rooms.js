@@ -1,5 +1,8 @@
+const express = require("express");
+const Room = require("../models/Room");
+const router = express.Router();
 // Get all public rooms
-app.get("/api/rooms", async (req, res) => {
+router.get("/api/rooms", async (req, res) => {
   try {
     const rooms = await Room.find({ isPrivate: false });
     res.json(rooms);
@@ -9,7 +12,7 @@ app.get("/api/rooms", async (req, res) => {
 });
 
 // Create new room
-app.post("/api/rooms", async (req, res) => {
+router.post("/api/rooms", async (req, res) => {
   try {
     const { name, description, creator } = req.body;
 
@@ -28,7 +31,7 @@ app.post("/api/rooms", async (req, res) => {
 });
 
 // Join room
-app.post("/api/rooms/:roomId/join", async (req, res) => {
+router.post("/api/rooms/:roomId/join", async (req, res) => {
   try {
     const { username } = req.body;
     const room = await Room.findById(req.params.roomId);
@@ -51,3 +54,4 @@ app.post("/api/rooms/:roomId/join", async (req, res) => {
     res.status(400).json({ error: error.message });
   }
 });
+module.exports = router;
