@@ -5,6 +5,7 @@ const API_URL = "http://localhost:5000/api";
 let accessToken = "";
 let refreshToken = "";
 let userId = "";
+let cookieJar = "";
 
 // Test user credentials
 const testUser = {
@@ -39,6 +40,8 @@ async function testAuthentication() {
       email: testUser.email,
       password: testUser.password,
     });
+
+    cookieJar = loginResponse.headers["set-cookie"];
     console.log("✅ Login successful");
     accessToken = loginResponse.data.accessToken;
 
@@ -58,6 +61,9 @@ async function testAuthentication() {
       {},
       {
         withCredentials: true, // Important for cookies
+        headers: {
+          Cookie: cookieJar ? cookieJar.join("; ") : "",
+        },
       },
     );
     console.log("✅ Token refresh successful");
@@ -125,6 +131,9 @@ async function testAuthentication() {
       {},
       {
         withCredentials: true,
+        headers: {
+          Cookie: cookieJar ? cookieJar.join("; ") : "",
+        },
       },
     );
     console.log("✅ Logout successful");

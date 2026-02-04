@@ -213,11 +213,7 @@ router.get("/me", async (req, res) => {
     }
 
     const jwt = require("jsonwebtoken");
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET ||
-        "your-super-secret-jwt-key-change-this-in-production",
-    );
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     const user = await User.findById(decoded.userId).select(
       "-password -refreshToken",
